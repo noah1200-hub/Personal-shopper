@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Personal Shopper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory:      #FAFAF7;
+      --cream:      #F4F1EB;
+      --charcoal:   #2C2926;
+      --mid:        #6B6560;
+      --border:     #E2DDD5;
+      --gold:       #B8916A;
+      --gold-light: #D4B896;
+
+      --lucy:       #7B8E7A;
+      --lucy-bg:    #EFF3EE;
+      --gwyneth:    #B8916A;
+      --gwyneth-bg: #F5EDE3;
+      --kim:        #C07B8A;
+      --kim-bg:     #F7EAED;
+
+      --radius:     12px;
+      --shadow:     0 2px 16px rgba(44,41,38,.07);
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Layout ───────────────────────────────────────────────── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── Header ───────────────────────────────────────────────── */
+    .site-header {
+      text-align: center;
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 400;
+      letter-spacing: .04em;
+      color: var(--charcoal);
+    }
+
+    .wordmark span {
+      color: var(--gold);
+    }
+
+    .tagline {
+      margin-top: 6px;
+      font-size: .8rem;
+      font-weight: 300;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    /* ── Persona badges ───────────────────────────────────────── */
+    .personas {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin: 32px 0 0;
+      flex-wrap: wrap;
+    }
+
+    .persona-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .persona-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+
+    .persona-avatar.lucy    { background: var(--lucy-bg);    color: var(--lucy);    }
+    .persona-avatar.gwyneth { background: var(--gwyneth-bg); color: var(--gwyneth); }
+    .persona-avatar.kim     { background: var(--kim-bg);     color: var(--kim);     }
+
+    .persona-label {
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-align: center;
+    }
+
+    .persona-label strong {
+      display: block;
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      letter-spacing: .06em;
+    }
+
+    /* ── Search Form ──────────────────────────────────────────── */
+    .search-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .category-toggle {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      width: fit-content;
+      margin-bottom: 24px;
+    }
+
+    .cat-btn {
+      padding: 8px 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      border: none;
+      background: transparent;
+      color: var(--mid);
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+
+    .cat-btn.active {
+      background: var(--charcoal);
+      color: #fff;
+    }
+
+    .cat-btn:not(.active):hover {
+      background: var(--cream);
+    }
+
+    .form-label {
+      display: block;
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 10px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .query-input {
+      flex: 1;
+      padding: 13px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: .95rem;
+      color: var(--charcoal);
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color .15s;
+    }
+
+    .query-input::placeholder { color: #B0A89E; }
+    .query-input:focus { border-color: var(--gold); }
+
+    .search-btn {
+      padding: 13px 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      background: var(--charcoal);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, opacity .15s;
+    }
+
+    .search-btn:hover { background: #3D3835; }
+    .search-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    .hint {
+      margin-top: 12px;
+      font-size: .78rem;
+      color: #B0A89E;
+    }
+
+    /* ── Output area ──────────────────────────────────────────── */
+    #output-wrap {
+      margin-top: 36px;
+      display: none;
+    }
+
+    /* Searching indicator */
+    .searching-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--cream);
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: .82rem;
+      color: var(--mid);
+    }
+
+    .searching-bar.visible { display: flex; }
+
+    .dot-pulse {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .dot-pulse span {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    .dot-pulse span:nth-child(2) { animation-delay: .2s; }
+    .dot-pulse span:nth-child(3) { animation-delay: .4s; }
+
+    @keyframes pulse {
+      0%, 80%, 100% { transform: scale(.8); opacity: .5; }
+      40%            { transform: scale(1);  opacity: 1;   }
+    }
+
+    /* Main output prose */
+    #output {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      box-shadow: var(--shadow);
+      font-family: 'Inter', sans-serif;
+      font-size: .93rem;
+      line-height: 1.75;
+      color: var(--charcoal);
+    }
+
+    /* ── Rendered content styles ──────────────────────────────── */
+    #output p  { margin: .6em 0; }
+    #output br { display: block; content: ''; margin: .2em 0; }
+    #output hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+    #output strong { font-weight: 600; }
+    #output em     { font-style: italic; color: var(--mid); }
+
+    #output a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-all;
+    }
+    #output a:hover { color: var(--charcoal); }
+
+    /* Section / persona headers */
+    .persona-header {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin: 32px 0 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      letter-spacing: .02em;
+    }
+
+    .persona-header.lucy    { color: var(--lucy);    background: var(--lucy-bg);    border-left: 3px solid var(--lucy);    }
+    .persona-header.gwyneth { color: var(--gwyneth); background: var(--gwyneth-bg); border-left: 3px solid var(--gwyneth); }
+    .persona-header.kim     { color: var(--kim);     background: var(--kim-bg);     border-left: 3px solid var(--kim);     }
+
+    .section-header {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin: 32px 0 14px;
+      color: var(--charcoal);
+      letter-spacing: .03em;
+    }
+
+    /* Inline persona names in debate */
+    .pname {
+      font-weight: 700;
+      font-size: .88rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .pname.lucy    { color: var(--lucy);    }
+    .pname.gwyneth { color: var(--gwyneth); }
+    .pname.kim     { color: var(--kim);     }
+
+    /* Numbered list items */
+    .list-item {
+      display: flex;
+      gap: 10px;
+      margin: 8px 0;
+    }
+    .item-num {
+      font-weight: 600;
+      color: var(--gold);
+      min-width: 20px;
+    }
+
+    /* Cursor blink while streaming */
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--gold);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink .7s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Error state */
+    .error-box {
+      padding: 16px 20px;
+      background: #FDF0F0;
+      border: 1px solid #F0BABA;
+      border-radius: 8px;
+      color: #8B3A3A;
+      font-size: .88rem;
+    }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .wordmark  { font-size: 2rem; }
+      .input-row { flex-direction: column; }
+      .search-btn { width: 100%; text-align: center; }
+      #output    { padding: 24px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="wordmark">The Personal <span>Shopper</span></div>
+    <p class="tagline">Your three personal stylists, always debating</p>
+
+    <div class="personas">
+      <div class="persona-badge">
+        <div class="persona-avatar lucy">LW</div>
+        <div class="persona-label">
+          <strong>Lucy Williams</strong>
+          London Cool
+        </div>
+      </div>
+      <div class="persona-badge">
+        <div class="persona-avatar gwyneth">GP</div>
+        <div class="persona-label">
+          <strong>Gwyneth Paltrow</strong>
+          Timeless Elegance
+        </div>
+      </div>
+      <div class="persona-badge">
+        <div class="persona-avatar kim">KK</div>
+        <div class="persona-label">
+          <strong>Kim Kardashian</strong>
+          Bold &amp; Chic
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Form -->
+  <div class="search-card">
+    <div class="category-toggle">
+      <button class="cat-btn active" data-cat="clothing">Clothing</button>
+      <button class="cat-btn"        data-cat="homeware">Homeware</button>
+    </div>
+
+    <label class="form-label" for="query-input">What are you looking for?</label>
+    <div class="input-row">
+      <input
+        id="query-input"
+        class="query-input"
+        type="text"
+        placeholder="e.g. silk tops for summer, linen trousers, bedroom candles…"
+        autocomplete="off"
+      />
+      <button id="search-btn" class="search-btn">Find options →</button>
+    </div>
+    <p class="hint">Sizes on file: UK S tops · 27 trousers · M pants · 32DD bras</p>
+  </div>
+
+  <!-- Output -->
+  <div id="output-wrap">
+    <div id="searching-bar" class="searching-bar">
+      <div class="dot-pulse">
+        <span></span><span></span><span></span>
+      </div>
+      <span id="searching-text">Searching for products…</span>
+    </div>
+    <div id="output"></div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+  /* ── State ─────────────────────────────────────────────────── */
+  let activeCategory = 'clothing';
+  let isStreaming    = false;
+  let rawText        = '';
+  let eventSource    = null;
+
+  /* ── Category toggle ──────────────────────────────────────── */
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.cat;
+      updatePlaceholder();
+    });
+  });
+
+  function updatePlaceholder() {
+    const input = document.getElementById('query-input');
+    if (activeCategory === 'homeware') {
+      input.placeholder = 'e.g. scented candles, linen cushions, decorative objects…';
+    } else {
+      input.placeholder = 'e.g. silk tops for summer, linen trousers, a slip dress…';
+    }
+  }
+
+  /* ── Submit ───────────────────────────────────────────────── */
+  document.getElementById('search-btn').addEventListener('click', startSearch);
+  document.getElementById('query-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); startSearch(); }
+  });
+
+  function startSearch() {
+    if (isStreaming) return;
+    const query = document.getElementById('query-input').value.trim();
+    if (!query) {
+      document.getElementById('query-input').focus();
+      return;
+    }
+    runSearch(activeCategory, query);
+  }
+
+  /* ── Core streaming logic ─────────────────────────────────── */
+  function runSearch(category, query) {
+    isStreaming = true;
+    rawText     = '';
+
+    // Reset UI
+    const outputWrap = document.getElementById('output-wrap');
+    const outputEl   = document.getElementById('output');
+    outputWrap.style.display = 'block';
+    outputEl.innerHTML = '';
+    setSearching(false);
+
+    document.getElementById('search-btn').disabled = true;
+    document.getElementById('search-btn').textContent = 'Searching…';
+
+    // Close any prior SSE connection
+    if (eventSource) { eventSource.close(); eventSource = null; }
+
+    fetch('/api/shop', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ category, query }),
+    }).then(response => {
+      const reader = response.body.getReader();
+      const dec    = new TextDecoder();
+      let   buf    = '';
+
+      function pump() {
+        reader.read().then(({ done, value }) => {
+          if (done) { onStreamDone(); return; }
+
+          buf += dec.decode(value, { stream: true });
+
+          // Process complete SSE lines
+          const lines = buf.split('\n');
+          buf = lines.pop(); // keep the last (possibly incomplete) line
+
+          for (const line of lines) {
+            if (!line.startsWith('data: ')) continue;
+            try {
+              const msg = JSON.parse(line.slice(6));
+              handleEvent(msg);
+            } catch (_) { /* ignore malformed JSON */ }
+          }
+
+          pump();
+        }).catch(err => {
+          console.error('Stream read error:', err);
+          onStreamDone();
+        });
+      }
+
+      pump();
+    }).catch(err => {
+      showError('Could not connect to the server. Is it running?');
+      onStreamDone();
+    });
+  }
+
+  function handleEvent(msg) {
+    switch (msg.type) {
+      case 'start':
+        rawText = '';
+        break;
+
+      case 'searching':
+        setSearching(true, msg.query);
+        break;
+
+      case 'search_done':
+        setSearching(false);
+        break;
+
+      case 'text':
+        rawText += msg.content;
+        renderOutput(rawText, true /* show cursor */);
+        scrollToBottom();
+        break;
+
+      case 'error':
+        setSearching(false);
+        showError(msg.message || 'Something went wrong.');
+        onStreamDone();
+        break;
+
+      case 'done':
+        setSearching(false);
+        renderOutput(rawText, false /* hide cursor */);
+        onStreamDone();
+        break;
+    }
+  }
+
+  function onStreamDone() {
+    isStreaming = false;
+    const btn = document.getElementById('search-btn');
+    btn.disabled    = false;
+    btn.textContent = 'Find options →';
+  }
+
+  /* ── Searching indicator ──────────────────────────────────── */
+  function setSearching(visible, query) {
+    const bar  = document.getElementById('searching-bar');
+    const text = document.getElementById('searching-text');
+    if (visible) {
+      text.textContent = query
+        ? `Searching for "${query}"…`
+        : 'Searching for products…';
+      bar.classList.add('visible');
+    } else {
+      bar.classList.remove('visible');
+    }
+  }
+
+  /* ── Markdown → HTML renderer ─────────────────────────────── */
+  function renderOutput(text, showCursor) {
+    const html = markdownToHtml(text);
+    const outputEl = document.getElementById('output');
+    outputEl.innerHTML = html + (showCursor ? '<span class="cursor"></span>' : '');
+  }
+
+  function markdownToHtml(text) {
+    // Process line by line for structural elements, then inline within each line
+    const lines  = text.split('\n');
+    const result = [];
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const trimmed = line.trim();
+
+      // --- Horizontal rule
+      if (trimmed === '---') {
+        result.push('<hr>');
+        continue;
+      }
+
+      // ### Headers — persona and section
+      if (trimmed.startsWith('### ')) {
+        const heading = trimmed.slice(4);
+        if (/lucy/i.test(heading)) {
+          result.push(`<h3 class="persona-header lucy">${escHtml(heading)}</h3>`);
+        } else if (/gwyneth/i.test(heading)) {
+          result.push(`<h3 class="persona-header gwyneth">${escHtml(heading)}</h3>`);
+        } else if (/kim/i.test(heading)) {
+          result.push(`<h3 class="persona-header kim">${escHtml(heading)}</h3>`);
+        } else {
+          result.push(`<h3 class="section-header">${escHtml(heading)}</h3>`);
+        }
+        continue;
+      }
+
+      // ## Headers
+      if (trimmed.startsWith('## ')) {
+        result.push(`<h3 class="section-header">${escHtml(trimmed.slice(3))}</h3>`);
+        continue;
+      }
+
+      // # Headers
+      if (trimmed.startsWith('# ')) {
+        result.push(`<h3 class="section-header">${escHtml(trimmed.slice(2))}</h3>`);
+        continue;
+      }
+
+      // Numbered list items  "1. **Title** — Brand"
+      const listMatch = trimmed.match(/^(\d+)\.\s+(.*)/);
+      if (listMatch) {
+        result.push(
+          `<div class="list-item"><span class="item-num">${listMatch[1]}.</span><span>${inlineProcess(listMatch[2])}</span></div>`
+        );
+        continue;
+      }
+
+      // Empty line
+      if (trimmed === '') {
+        result.push('<br>');
+        continue;
+      }
+
+      // Regular paragraph
+      result.push(`<p>${inlineProcess(line)}</p>`);
+    }
+
+    return result.join('\n');
+  }
+
+  function inlineProcess(text) {
+    return text
+      // Persona names in debate **LUCY:** **GWYNETH:** **KIM:**
+      .replace(/\*\*LUCY:\*\*/gi,    '<span class="pname lucy">LUCY:</span>')
+      .replace(/\*\*GWYNETH:\*\*/gi, '<span class="pname gwyneth">GWYNETH:</span>')
+      .replace(/\*\*KIM:\*\*/gi,     '<span class="pname kim">KIM:</span>')
+
+      // Links [text](url)
+      .replace(
+        /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
+        (_, txt, url) => `<a href="${escAttr(url)}" target="_blank" rel="noopener noreferrer">${escHtml(txt)} ↗</a>`
+      )
+
+      // Bold **text**
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+
+      // Italic *text*
+      .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+
+      // Bare URLs (not already wrapped in an anchor)
+      .replace(
+        /(?<![="'>])(https?:\/\/[^\s<>"')\]]+)/g,
+        url => `<a href="${escAttr(url)}" target="_blank" rel="noopener noreferrer">${escHtml(url)} ↗</a>`
+      );
+  }
+
+  /* ── Utility ──────────────────────────────────────────────── */
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function escAttr(str) {
+    return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function showError(msg) {
+    const outputEl = document.getElementById('output');
+    outputEl.innerHTML = `<div class="error-box">⚠ ${escHtml(msg)}</div>`;
+    document.getElementById('output-wrap').style.display = 'block';
+  }
+
+  function scrollToBottom() {
+    const wrap = document.getElementById('output-wrap');
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }
+</script>
+</body>
+</html>
